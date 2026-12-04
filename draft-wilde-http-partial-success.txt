@@ -65,18 +65,36 @@ Copyright Notice
 Table of Contents
 
    1.  Introduction
+     1.1.  Existing Practice
+     1.2.  Scope
    2.  Conventions and Definitions
-   3.  Security Considerations
-   4.  IANA Considerations
-   5.  References
-     5.1.  Normative References
-     5.2.  Informative References
+   3.  The 294 (Partial Success) Status Code
+   4.  Relationship to Existing Status Codes
+   5.  Design Considerations
+     5.1.  Client Behaviour and the Case for a Status Code
+     5.2.  Why This Is Not 207
+     5.3.  Why Not a Response Header
+   6.  Intermediary, Cache, and Retry Considerations
+   7.  Security Considerations
+   8.  IANA Considerations
+   9.  References
+     9.1.  Normative References
+     9.2.  Informative References
+   Open Issues
    Acknowledgments
    Author's Address
 
 1.  Introduction
 
-   TODO Introduction
+   TODO
+
+1.1.  Existing Practice
+
+   TODO
+
+1.2.  Scope
+
+   TODO
 
 2.  Conventions and Definitions
 
@@ -86,20 +104,45 @@ Table of Contents
    BCP 14 [RFC2119] [RFC8174] when, and only when, they appear in all
    capitals, as shown here.
 
-3.  Security Considerations
+3.  The 294 (Partial Success) Status Code
 
-   TODO Security
+   TODO
 
-4.  IANA Considerations
+4.  Relationship to Existing Status Codes
+
+   TODO
+
+5.  Design Considerations
+
+5.1.  Client Behaviour and the Case for a Status Code
+
+   TODO
+
+5.2.  Why This Is Not 207
+
+   TODO
+
+5.3.  Why Not a Response Header
+
+   TODO
+
+6.  Intermediary, Cache, and Retry Considerations
+
+   TODO
+
+7.  Security Considerations
+
+   TODO
+
+8.  IANA Considerations
 
    IANA is requested to register the 294 (Partial Success) status code
-   in the "HTTP Status Codes" registry [HTTP-STATUS].
+   in the "HTTP Status Codes" registry [HTTP-STATUS].  TODO:
+   registration template.
 
-   TODO: registration template.
+9.  References
 
-5.  References
-
-5.1.  Normative References
+9.1.  Normative References
 
    [RFC2119]  Bradner, S., "Key words for use in RFCs to Indicate
               Requirement Levels", BCP 14, RFC 2119,
@@ -120,7 +163,7 @@ Table of Contents
               DOI 10.17487/RFC9111, June 2022,
               <https://www.rfc-editor.org/rfc/rfc9111>.
 
-5.2.  Informative References
+9.2.  Informative References
 
    [GRAPHQL-HTTP]
               GraphQL Foundation, "GraphQL over HTTP", September 2026,
@@ -144,9 +187,13 @@ Table of Contents
               Points", BCP 100, RFC 7120, DOI 10.17487/RFC7120, January
               2014, <https://www.rfc-editor.org/rfc/rfc7120>.
 
+Open Issues
+
+   TODO
+
 Acknowledgments
 
-   TODO acknowledge.
+   TODO
 
 Author's Address
 
