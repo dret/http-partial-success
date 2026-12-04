@@ -127,4 +127,9 @@ TODO
 # Acknowledgments
 {:numbered="false"}
 
-TODO
+The status code specified in this document originates with the GraphQL over
+HTTP specification [GRAPHQL-HTTP]. Its editors and the GraphQL Working Group
+identified the problem, considered and set aside the existing status codes,
+chose the value 294, and documented the reasoning that this document
+generalizes. This document adds only the separation of that work from GraphQL
+and its presentation as a protocol-independent registration.
