@@ -52,8 +52,14 @@ informative:
 
 --- abstract
 
-TODO Abstract
-
+This document defines the 294 (Partial Success) HTTP status code. It indicates
+that the server received, understood, and accepted a request, applied or
+attempted the requested semantics, and is returning content that carries a
+usable result together with one or more application-level errors or omissions
+that prevented the request from being fulfilled completely. The code conveys
+nothing that the response content does not already carry; it exists so that
+intermediaries and telemetry, which observe status codes but do not parse
+content, can distinguish a complete response from an incomplete one
 
 --- middle
 
