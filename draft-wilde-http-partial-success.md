@@ -15,10 +15,10 @@ keyword:
  - partial success
  - observability
 venue:
-  mail: ietf-http-wg@w3.org
-  arch: https://lists.w3.org/Archives/Public/ietf-http-wg/
-  github: dret/http-partial-success
-  latest: https://dret.github.io/http-partial-success/draft-wilde-http-api-partial-success.html
+  mail: "http-wg@hplb.hp.com"
+  arch: "https://www.ics.uci.edu/pub/ietf/http/hypermail"
+  github: "dret/http-partial-success"
+  latest: "https://dret.github.io/http-partial-success/draft-wilde-http-partial-success.html"
 
 author:
  -
