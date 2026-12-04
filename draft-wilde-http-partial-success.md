@@ -59,7 +59,15 @@ TODO Abstract
 
 # Introduction {#intro}
 
-TODO Introduction
+TODO
+
+## Existing Practice {#practice}
+
+TODO
+
+## Scope {#scope}
+
+TODO
 
 
 # Conventions and Definitions
@@ -67,20 +75,56 @@ TODO Introduction
 {::boilerplate bcp14-tagged}
 
 
+# The 294 (Partial Success) Status Code {#code}
+
+TODO
+
+
+# Relationship to Existing Status Codes {#existing}
+
+TODO
+
+
+# Design Considerations {#design}
+
+## Client Behaviour and the Case for a Status Code {#client}
+
+TODO
+
+## Why This Is Not 207 {#not-207}
+
+TODO
+
+## Why Not a Response Header {#not-header}
+
+TODO
+
+
+# Intermediary, Cache, and Retry Considerations {#intermediaries}
+
+TODO
+
+
 # Security Considerations {#security}
 
-TODO Security
+TODO
 
 
 # IANA Considerations {#iana}
 
-IANA is requested to register the 294 (Partial Success) status code in the "HTTP Status Codes" registry [HTTP-STATUS].
+IANA is requested to register the 294 (Partial Success) status code in the
+"HTTP Status Codes" registry [HTTP-STATUS]. TODO: registration template.
 
-TODO: registration template.
 
 --- back
+
+# Open Issues {#open}
+{:numbered="false"}
+
+TODO
+
 
 # Acknowledgments
 {:numbered="false"}
 
-TODO acknowledge.
+TODO
