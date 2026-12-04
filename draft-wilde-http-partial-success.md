@@ -3,7 +3,7 @@ title: "An HTTP Status Code for Partial Success"
 abbrev: "Partial Success"
 category: std
 
-docname: draft-wilde-http-api-partial-success-latest
+docname: draft-wilde-http-partial-success-latest
 submissiontype: IETF
 number:
 date:
