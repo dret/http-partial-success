@@ -1,0 +1,172 @@
+{
+  "magic": "E!vIA5L86J2I",
+  "timestamp": "2026-12-06T04:48:29.926515+00:00",
+  "repo": "dret/http-partial-success",
+  "labels": [
+    {
+      "name": "bug",
+      "description": "Something isn't working",
+      "color": "d73a4a"
+    },
+    {
+      "name": "accessibility",
+      "description": "Barrier affecting people with disabilities",
+      "color": "f143ab"
+    },
+    {
+      "name": "documentation",
+      "description": "Improvements or additions to documentation",
+      "color": "0075ca"
+    },
+    {
+      "name": "duplicate",
+      "description": "This issue or pull request already exists",
+      "color": "cfd3d7"
+    },
+    {
+      "name": "enhancement",
+      "description": "New feature or request",
+      "color": "a2eeef"
+    },
+    {
+      "name": "good first issue",
+      "description": "Good for newcomers",
+      "color": "7057ff"
+    },
+    {
+      "name": "help wanted",
+      "description": "Extra attention is needed",
+      "color": "008672"
+    },
+    {
+      "name": "invalid",
+      "description": "This doesn't seem right",
+      "color": "e4e669"
+    },
+    {
+      "name": "question",
+      "description": "Further information is requested",
+      "color": "d876e3"
+    },
+    {
+      "name": "wontfix",
+      "description": "This will not be worked on",
+      "color": "ffffff"
+    }
+  ],
+  "issues": [],
+  "pulls": [
+    {
+      "number": 1,
+      "id": "PR_kwDOWGybOs8AAAABUJjD5Q",
+      "title": "Getting started",
+      "url": "https://github.com/dret/http-partial-success/pull/1",
+      "state": "MERGED",
+      "author": "dret",
+      "authorAssociation": "OWNER",
+      "assignees": [],
+      "labels": [],
+      "body": "Updated document metadata and added IANA registration request for HTTP status code 294.",
+      "createdAt": "2026-12-04T13:14:40Z",
+      "updatedAt": "2026-12-04T13:20:05Z",
+      "baseRepository": "dret/http-partial-success",
+      "baseRefName": "main",
+      "baseRefOid": "5ccb6ed3bf913e8cd4c738544f4a1c4c7c2d6a99",
+      "headRepository": "dret/http-partial-success",
+      "headRefName": "dret-getting-started",
+      "headRefOid": "1457dd99af055f4f662d75cf9e4b88df4bdc374a",
+      "closedAt": "2026-12-04T13:20:05Z",
+      "mergedAt": "2026-12-04T13:20:05Z",
+      "mergedBy": "dret",
+      "mergeCommit": {
+        "oid": "ff6059267d9b735f1f173f0b48836d15996bab1d"
+      },
+      "comments": [],
+      "reviews": []
+    },
+    {
+      "number": 2,
+      "id": "PR_kwDOWGybOs8AAAABUJvlgw",
+      "title": "Update draft-wilde-http-partial-success.md",
+      "url": "https://github.com/dret/http-partial-success/pull/2",
+      "state": "MERGED",
+      "author": "dret",
+      "authorAssociation": "OWNER",
+      "assignees": [],
+      "labels": [],
+      "body": "",
+      "createdAt": "2026-12-04T13:28:01Z",
+      "updatedAt": "2026-12-04T13:28:58Z",
+      "baseRepository": "dret/http-partial-success",
+      "baseRefName": "main",
+      "baseRefOid": "e2c0f2b50d5bd81ccf8710fc0cb798bf803d8443",
+      "headRepository": "dret/http-partial-success",
+      "headRefName": "dret-structure",
+      "headRefOid": "1f53f93bcf7ad4939ebf04c8ff1c0ca5d74a8439",
+      "closedAt": "2026-12-04T13:28:57Z",
+      "mergedAt": "2026-12-04T13:28:57Z",
+      "mergedBy": "dret",
+      "mergeCommit": {
+        "oid": "b39b1ca0e92f31ec11f3de1d13c243d69f84fa92"
+      },
+      "comments": [],
+      "reviews": []
+    },
+    {
+      "number": 3,
+      "id": "PR_kwDOWGybOs8AAAABUJ0lSQ",
+      "title": "Add acknowledgment for status code 294 origin",
+      "url": "https://github.com/dret/http-partial-success/pull/3",
+      "state": "MERGED",
+      "author": "dret",
+      "authorAssociation": "OWNER",
+      "assignees": [],
+      "labels": [],
+      "body": "Clarify the origin of the status code 294 and its relation to GraphQL over HTTP.",
+      "createdAt": "2026-12-04T13:33:18Z",
+      "updatedAt": "2026-12-04T13:34:24Z",
+      "baseRepository": "dret/http-partial-success",
+      "baseRefName": "main",
+      "baseRefOid": "b39b1ca0e92f31ec11f3de1d13c243d69f84fa92",
+      "headRepository": "dret/http-partial-success",
+      "headRefName": "dret-acknowledgement",
+      "headRefOid": "09a92e2079038f5e77c93a765f64392a5c286b3e",
+      "closedAt": "2026-12-04T13:34:21Z",
+      "mergedAt": "2026-12-04T13:34:21Z",
+      "mergedBy": "dret",
+      "mergeCommit": {
+        "oid": "2926d90825fc596263ed1f50b1b0d7fecf1bfc58"
+      },
+      "comments": [],
+      "reviews": []
+    },
+    {
+      "number": 4,
+      "id": "PR_kwDOWGybOs8AAAABUJ8PtQ",
+      "title": "adding abstract",
+      "url": "https://github.com/dret/http-partial-success/pull/4",
+      "state": "MERGED",
+      "author": "dret",
+      "authorAssociation": "OWNER",
+      "assignees": [],
+      "labels": [],
+      "body": "",
+      "createdAt": "2026-12-04T13:41:54Z",
+      "updatedAt": "2026-12-04T13:42:46Z",
+      "baseRepository": "dret/http-partial-success",
+      "baseRefName": "main",
+      "baseRefOid": "2926d90825fc596263ed1f50b1b0d7fecf1bfc58",
+      "headRepository": "dret/http-partial-success",
+      "headRefName": "dret-abstract",
+      "headRefOid": "89c0a93c115edebb70090d29b4563440ccf4f54b",
+      "closedAt": "2026-12-04T13:42:44Z",
+      "mergedAt": "2026-12-04T13:42:44Z",
+      "mergedBy": "dret",
+      "mergeCommit": {
+        "oid": "9c0eed75c9bd3eaa5c30b1c072d5779a53decce3"
+      },
+      "comments": [],
+      "reviews": []
+    }
+  ]
+}
