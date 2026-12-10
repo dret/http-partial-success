@@ -6,15 +6,17 @@
 <meta content="initial-scale=1.0" name="viewport">
 <title>An HTTP Status Code for Partial Success</title>
 <meta content="Erik Wilde" name="author">
+<meta content="Benjie Gillam" name="author">
 <meta content="
        This document defines the 294 (Partial Success) HTTP status code. It indicates
 that the server received, understood, and accepted a request, applied or
 attempted the requested semantics, and is returning content that carries a
-usable result together with one or more application-level errors or omissions
+usable result together with one or more application-level errors
 that prevented the request from being fulfilled completely. The code conveys
 nothing that the response content does not already carry; it exists so that
 intermediaries and telemetry, which observe status codes but do not parse
-content, can distinguish a complete response from an incomplete one 
+content, can distinguish a fully successful operation from a partially
+successful one. 
     " name="description">
 <meta content="xml2rfc 3.35.0" name="generator">
 <meta content="http" name="keyword">
@@ -1054,8 +1056,8 @@ svg {
 <td class="right">December 2026</td>
 </tr></thead>
 <tfoot><tr>
-<td class="left">Wilde</td>
-<td class="center">Expires 7 June 2027</td>
+<td class="left">Wilde &amp; Gillam</td>
+<td class="center">Expires 13 June 2027</td>
 <td class="right">[Page]</td>
 </tr></tfoot>
 </table>
@@ -1068,17 +1070,21 @@ svg {
 <dd class="internet-draft">draft-wilde-http-partial-success-latest</dd>
 <dt class="label-published">Published:</dt>
 <dd class="published">
-<time datetime="2026-12-04" class="published">4 December 2026</time>
+<time datetime="2026-12-10" class="published">10 December 2026</time>
     </dd>
 <dt class="label-intended-status">Intended Status:</dt>
 <dd class="intended-status">Standards Track</dd>
 <dt class="label-expires">Expires:</dt>
-<dd class="expires"><time datetime="2027-06-07">7 June 2027</time></dd>
-<dt class="label-authors">Author:</dt>
+<dd class="expires"><time datetime="2027-06-13">13 June 2027</time></dd>
+<dt class="label-authors">Authors:</dt>
 <dd class="authors">
 <div class="author">
       <div class="author-name">E. Wilde</div>
 <div class="org">WunderGraph</div>
+</div>
+<div class="author">
+      <div class="author-name">B. Gillam</div>
+<div class="org">Graphile</div>
 </div>
 </dd>
 </dl>
@@ -1089,11 +1095,12 @@ svg {
 <p id="section-abstract-1">This document defines the 294 (Partial Success) HTTP status code. It indicates
 that the server received, understood, and accepted a request, applied or
 attempted the requested semantics, and is returning content that carries a
-usable result together with one or more application-level errors or omissions
+usable result together with one or more application-level errors
 that prevented the request from being fulfilled completely. The code conveys
 nothing that the response content does not already carry; it exists so that
 intermediaries and telemetry, which observe status codes but do not parse
-content, can distinguish a complete response from an incomplete one<a href="#section-abstract-1" class="pilcrow">¶</a></p>
+content, can distinguish a fully successful operation from a partially
+successful one.<a href="#section-abstract-1" class="pilcrow">¶</a></p>
 </section>
 <section class="note rfcEditorRemove" id="section-note.1">
       <h2 id="name-about-this-document">
@@ -1129,7 +1136,7 @@ content, can distinguish a complete response from an incomplete one<a href="#sec
         time. It is inappropriate to use Internet-Drafts as reference
         material or to cite them other than as "work in progress."<a href="#section-boilerplate.1-3" class="pilcrow">¶</a></p>
 <p id="section-boilerplate.1-4">
-        This Internet-Draft will expire on 7 June 2027.<a href="#section-boilerplate.1-4" class="pilcrow">¶</a></p>
+        This Internet-Draft will expire on 13 June 2027.<a href="#section-boilerplate.1-4" class="pilcrow">¶</a></p>
 </section>
 </div>
 <div id="copyright">
@@ -1219,7 +1226,7 @@ content, can distinguish a complete response from an incomplete one<a href="#sec
             <p id="section-toc.1-1.11.1"><a href="#appendix-B" class="auto internal xref"></a><a href="#name-acknowledgments" class="internal xref">Acknowledgments</a></p>
 </li>
           <li class="compact toc ulBare ulEmpty" id="section-toc.1-1.12">
-            <p id="section-toc.1-1.12.1"><a href="#appendix-C" class="auto internal xref"></a><a href="#name-authors-address" class="internal xref">Author's Address</a></p>
+            <p id="section-toc.1-1.12.1"><a href="#appendix-C" class="auto internal xref"></a><a href="#name-authors-addresses" class="internal xref">Authors' Addresses</a></p>
 </li>
         </ul>
 </nav>
@@ -1230,13 +1237,45 @@ content, can distinguish a complete response from an incomplete one<a href="#sec
       <h2 id="name-introduction">
 <a href="#section-1" class="section-number selfRef">1. </a><a href="#name-introduction" class="section-name selfRef">Introduction</a>
       </h2>
-<p id="section-1-1">TODO<a href="#section-1-1" class="pilcrow">¶</a></p>
+<p id="section-1-1">A single HTTP request can contain interrelated data requests. For example, a
+service might return a list of products and their prices. If the server fails to
+retrieve pricing information, the list of products may still be useful. The
+server may choose to send a HTTP response containing the products along with an
+explanation of the missing prices.<a href="#section-1-1" class="pilcrow">¶</a></p>
+<p id="section-1-2">A 200 (OK) response can carry this result, but suggests (incorrectly) the
+response completed with success. The access log and intermediaries do not
+observe the caveat, and for a cacheable method such as GET or QUERY
+(<span>[<a href="#RFC10008" class="cite xref">RFC10008</a>]</span>) it can also allow an intermediary to assign a heuristic freshness
+lifetime. If the failure to retrieve pricing information is temporary, the
+intermediary could keep serving the result with missing prices after the pricing
+service recovers.<a href="#section-1-2" class="pilcrow">¶</a></p>
+<p id="section-1-3">A 5xx response would convey failure of the request as a whole, and a client
+might consequently discard the products.<a href="#section-1-3" class="pilcrow">¶</a></p>
+<p id="section-1-4">294 (Partial Success) reports the partial outcome at the HTTP layer, preserves
+successful-response handling, and gives intermediaries no basis for heuristic
+caching from the status code alone (<a href="#intermediaries" class="auto internal xref">Section 6</a>).<a href="#section-1-4" class="pilcrow">¶</a></p>
 <div id="practice">
 <section id="section-1.1">
         <h3 id="name-existing-practice">
 <a href="#section-1.1" class="section-number selfRef">1.1. </a><a href="#name-existing-practice" class="section-name selfRef">Existing Practice</a>
         </h3>
-<p id="section-1.1-1">TODO<a href="#section-1.1-1" class="pilcrow">¶</a></p>
+<p id="section-1.1-1">The September 2026 edition of <span>[<a href="#GRAPHQL-HTTP" class="cite xref">GRAPHQL-HTTP</a>]</span> recommends 294 for a GraphQL
+execution result with partial data and errors when using
+<code>application/graphql-response+json</code>. The following example identifies which
+price could not be retrieved:<a href="#section-1.1-1" class="pilcrow">¶</a></p>
+<div class="lang-json sourcecode" id="section-1.1-2">
+<pre>
+{
+  "data": {"products": [{"name": "Tea", "price": null}]},
+  "errors": [{"message": "Price unavailable",
+              "path": ["products", 0, "price"]}]
+}
+</pre><a href="#section-1.1-2" class="pilcrow">¶</a>
+</div>
+<p id="section-1.1-3">GraphQL clients consuming this media type determine the outcome from the
+response content regardless of the status code, but intermediaries can now
+understand the partially successful nature of the response without needing to
+process the response body.<a href="#section-1.1-3" class="pilcrow">¶</a></p>
 </section>
 </div>
 <div id="scope">
@@ -1244,7 +1283,16 @@ content, can distinguish a complete response from an incomplete one<a href="#sec
         <h3 id="name-scope">
 <a href="#section-1.2" class="section-number selfRef">1.2. </a><a href="#name-scope" class="section-name selfRef">Scope</a>
         </h3>
-<p id="section-1.2-1">TODO<a href="#section-1.2-1" class="pilcrow">¶</a></p>
+<p id="section-1.2-1">This code applies to the outcome of one request. The application defines what
+constitutes a result, how an error is represented, and whether the result
+remains usable. No particular HTTP method, media type, or error format is
+required.<a href="#section-1.2-1" class="pilcrow">¶</a></p>
+<p id="section-1.2-2">294 partial success is relevant where nested parts of a request may fail, yet
+the request as a whole may still succeed. Indicating the status of independent
+or sibling data queries within a request may be better served by 207
+(Multi-Status).<a href="#section-1.2-2" class="pilcrow">¶</a></p>
+<p id="section-1.2-3">A response that ends prematurely in transit is a message framing or transport
+failure and does not indicate partial success.<a href="#section-1.2-3" class="pilcrow">¶</a></p>
 </section>
 </div>
 </section>
@@ -1265,7 +1313,17 @@ appear in all capitals, as shown here.<a href="#section-2-1" class="pilcrow">¶<
       <h2 id="name-the-294-partial-success-sta">
 <a href="#section-3" class="section-number selfRef">3. </a><a href="#name-the-294-partial-success-sta" class="section-name selfRef">The 294 (Partial Success) Status Code</a>
       </h2>
-<p id="section-3-1">TODO<a href="#section-3-1" class="pilcrow">¶</a></p>
+<p id="section-3-1">The 294 (Partial Success) status code indicates that the server accepted the
+request, attempted the requested operation, and produced a usable result despite
+one or more errors that prevented complete fulfilment. A server <span class="bcp14">MUST NOT</span> use 294
+solely because it can supply an explanation for rejecting a request.<a href="#section-3-1" class="pilcrow">¶</a></p>
+<p id="section-3-2">The response content, when permitted by the request method, <span class="bcp14">MUST</span> convey the
+partial outcome according to the application's semantics. A recipient can use
+that content to determine what succeeded and what failed. Method-specific rules,
+including the absence of response content for HEAD, still apply.<a href="#section-3-2" class="pilcrow">¶</a></p>
+<p id="section-3-3">294 requires no additional request or response header fields. It implies no
+association between the content and an identified resource beyond the rules in
+<span><a href="https://rfc-editor.org/rfc/rfc9110#section-6.4.2" class="relref">Section 6.4.2</a> of [<a href="#RFC9110" class="cite xref">RFC9110</a>]</span>.<a href="#section-3-3" class="pilcrow">¶</a></p>
 </section>
 </div>
 <div id="existing">
@@ -1273,7 +1331,34 @@ appear in all capitals, as shown here.<a href="#section-2-1" class="pilcrow">¶<
       <h2 id="name-relationship-to-existing-st">
 <a href="#section-4" class="section-number selfRef">4. </a><a href="#name-relationship-to-existing-st" class="section-name selfRef">Relationship to Existing Status Codes</a>
       </h2>
-<p id="section-4-1">TODO<a href="#section-4-1" class="pilcrow">¶</a></p>
+<ul class="normal">
+<li class="normal" id="section-4-1.1">
+          <p id="section-4-1.1.1">200 (OK) can carry the same result. An observer recording only 200 cannot
+distinguish this outcome from complete success.<a href="#section-4-1.1.1" class="pilcrow">¶</a></p>
+</li>
+        <li class="normal" id="section-4-1.2">
+          <p id="section-4-1.2.1">203 (Non-Authoritative Information) reports that a transforming proxy modified
+an origin server's 200 response. An origin server reporting a failed price
+lookup has performed no such transformation.<a href="#section-4-1.2.1" class="pilcrow">¶</a></p>
+</li>
+        <li class="normal" id="section-4-1.3">
+          <p id="section-4-1.3.1">206 (Partial Content) fulfils a range request for part of a selected
+representation. A recipient can use range metadata to place those bytes in the
+representation. There is no corresponding byte range for a price that the
+origin could not obtain.<a href="#section-4-1.3.1" class="pilcrow">¶</a></p>
+</li>
+        <li class="normal" id="section-4-1.4">
+          <p id="section-4-1.4.1">207 (Multi-Status) reports individual statuses for multiple independent
+operations, as described in <a href="#not-207" class="auto internal xref">Section 5.2</a>. 294 (Partial Success) reports the
+overall outcome of a request, including when parts of the requested work
+depend on one another.<a href="#section-4-1.4.1" class="pilcrow">¶</a></p>
+</li>
+        <li class="normal" id="section-4-1.5">
+          <p id="section-4-1.5.1">4xx and 5xx remain appropriate when the request as a whole fails. An error
+while evaluating one part of an accepted operation need not make its other
+results unusable.<a href="#section-4-1.5.1" class="pilcrow">¶</a></p>
+</li>
+      </ul>
 </section>
 </div>
 <div id="design">
@@ -1286,7 +1371,17 @@ appear in all capitals, as shown here.<a href="#section-2-1" class="pilcrow">¶<
         <h3 id="name-client-behaviour-and-the-ca">
 <a href="#section-5.1" class="section-number selfRef">5.1. </a><a href="#name-client-behaviour-and-the-ca" class="section-name selfRef">Client Behaviour and the Case for a Status Code</a>
         </h3>
-<p id="section-5.1-1">TODO<a href="#section-5.1-1" class="pilcrow">¶</a></p>
+<p id="section-5.1-1">A client that recognises 294 can distinguish partial success before decoding the
+content, for example to mark a request in a network inspector. An application
+that needs to know which values it can display still needs to interpret the
+result. A client that does not recognise 294 handles it as equivalent to 200
+under <span><a href="https://rfc-editor.org/rfc/rfc9110#section-15" class="relref">Section 15</a> of [<a href="#RFC9110" class="cite xref">RFC9110</a>]</span>.<a href="#section-5.1-1" class="pilcrow">¶</a></p>
+<p id="section-5.1-2">The original use case was an operator trying to count requests that encountered
+execution errors. Access logs and gateway metrics commonly record the status
+code. Counting 294 separately lets the operator detect a failing dependency even
+when every request still returns a usable result. It also avoids collecting
+response bodies, which can be large or sensitive. A dashboard that groups all
+2xx responses together can continue to do so.<a href="#section-5.1-2" class="pilcrow">¶</a></p>
 </section>
 </div>
 <div id="not-207">
@@ -1294,7 +1389,16 @@ appear in all capitals, as shown here.<a href="#section-2-1" class="pilcrow">¶<
         <h3 id="name-why-this-is-not-207">
 <a href="#section-5.2" class="section-number selfRef">5.2. </a><a href="#name-why-this-is-not-207" class="section-name selfRef">Why This Is Not 207</a>
         </h3>
-<p id="section-5.2-1">TODO<a href="#section-5.2-1" class="pilcrow">¶</a></p>
+<p id="section-5.2-1">207 can accompany complete success, partial success, or failure. Its semantics
+concern multiple independent operations. The default WebDAV multistatus
+representation identifies resources by href and conveys status for resources or
+properties (<span><a href="https://rfc-editor.org/rfc/rfc4918#section-11.1" class="relref">Section 11.1</a> of [<a href="#RFC4918" class="cite xref">RFC4918</a>]</span> and <span><a href="https://rfc-editor.org/rfc/rfc4918#section-13" class="relref">Section 13</a> of [<a href="#RFC4918" class="cite xref">RFC4918</a>]</span>).<a href="#section-5.2-1" class="pilcrow">¶</a></p>
+<p id="section-5.2-2">In the product example, resolving a price depends on first resolving the
+product. There need be no separately addressable price resource and no HTTP
+status for the failed lookup. Assigning 207 would neither identify the mixed
+outcome to a log reader nor supply the per-resource statuses a WebDAV client
+expects. A batch API that actually reports multiple independent statuses has a
+different use case.<a href="#section-5.2-2" class="pilcrow">¶</a></p>
 </section>
 </div>
 <div id="not-header">
@@ -1302,7 +1406,16 @@ appear in all capitals, as shown here.<a href="#section-2-1" class="pilcrow">¶<
         <h3 id="name-why-not-a-response-header">
 <a href="#section-5.3" class="section-number selfRef">5.3. </a><a href="#name-why-not-a-response-header" class="section-name selfRef">Why Not a Response Header</a>
         </h3>
-<p id="section-5.3-1">TODO<a href="#section-5.3-1" class="pilcrow">¶</a></p>
+<p id="section-5.3-1">A response header accompanying 200 could convey the distinction to a recipient
+configured to read it. Such a field would be useful in a deployment that
+controls both ends. It would require each logging or monitoring system to start
+recording that field, including before an incident if the operator wants to
+investigate it retrospectively. A distinct status exposes the outcome in the
+status field already recorded for each request, while retaining the 2xx
+behaviour of existing clients.<a href="#section-5.3-1" class="pilcrow">¶</a></p>
+<p id="section-5.3-2">A new response header on a 200 (OK) response would leave the response eligible
+for heuristic caching under the usual rules. With 294 (Partial Success), the
+status code itself provides no basis for heuristic caching (<a href="#intermediaries" class="auto internal xref">Section 6</a>).<a href="#section-5.3-2" class="pilcrow">¶</a></p>
 </section>
 </div>
 </section>
@@ -1312,7 +1425,21 @@ appear in all capitals, as shown here.<a href="#section-2-1" class="pilcrow">¶<
       <h2 id="name-intermediary-cache-and-retr">
 <a href="#section-6" class="section-number selfRef">6. </a><a href="#name-intermediary-cache-and-retr" class="section-name selfRef">Intermediary, Cache, and Retry Considerations</a>
       </h2>
-<p id="section-6-1">TODO<a href="#section-6-1" class="pilcrow">¶</a></p>
+<p id="section-6-1">294 is not heuristically cacheable. Storage and reuse are governed by the
+request method and <span>[<a href="#RFC9111" class="cite xref">RFC9111</a>]</span>. For example, a cache can store a response to GET
+with explicit freshness information if the other storage requirements are met.
+Treating an unfamiliar 294 as a success does not give it the heuristic
+cacheability of 200.<a href="#section-6-1" class="pilcrow">¶</a></p>
+<p id="section-6-2">Intermediaries sometimes apply policy to an explicit list of status codes. A
+proxy might forward 294 and its body intact yet omit a header it normally adds
+to 200. If that header enables cross-origin access, browser code can lose access
+to results that report errors. Operators should check the response as received
+by the client, including headers and cache behaviour, when enabling 294.<a href="#section-6-2" class="pilcrow">¶</a></p>
+<p id="section-6-3">294 supplies no retry instruction. In particular, an operation might have
+committed a change before it encountered an error producing the response.
+Repeating the whole request could apply that change twice. Clients considering a
+retry need to use the method's idempotency semantics and their knowledge of the
+operation (<span><a href="https://rfc-editor.org/rfc/rfc9110#section-9.2.2" class="relref">Section 9.2.2</a> of [<a href="#RFC9110" class="cite xref">RFC9110</a>]</span>).<a href="#section-6-3" class="pilcrow">¶</a></p>
 </section>
 </div>
 <div id="security">
@@ -1320,7 +1447,8 @@ appear in all capitals, as shown here.<a href="#section-2-1" class="pilcrow">¶<
       <h2 id="name-security-considerations">
 <a href="#section-7" class="section-number selfRef">7. </a><a href="#name-security-considerations" class="section-name selfRef">Security Considerations</a>
       </h2>
-<p id="section-7-1">TODO<a href="#section-7-1" class="pilcrow">¶</a></p>
+<p id="section-7-1">Any party able to observe a response status can learn that the operation
+encountered an application-level problem, even without access to the content.<a href="#section-7-1" class="pilcrow">¶</a></p>
 </section>
 </div>
 <div id="iana">
@@ -1385,8 +1513,12 @@ appear in all capitals, as shown here.<a href="#section-2-1" class="pilcrow">¶<
 <span class="refAuthor">Nottingham, M.</span> and <span class="refAuthor">R. Fielding</span>, <span class="refTitle">"Additional HTTP Status Codes"</span>, <span class="seriesInfo">RFC 6585</span>, <span class="seriesInfo">DOI 10.17487/RFC6585</span>, <time datetime="2012-04" class="refDate">April 2012</time>, <span>&lt;<a href="https://www.rfc-editor.org/rfc/rfc6585">https://www.rfc-editor.org/rfc/rfc6585</a>&gt;</span>. </dd>
 <dd class="break"></dd>
 <dt id="RFC7120">[RFC7120]</dt>
-      <dd>
+        <dd>
 <span class="refAuthor">Cotton, M.</span>, <span class="refTitle">"Early IANA Allocation of Standards Track Code Points"</span>, <span class="seriesInfo">BCP 100</span>, <span class="seriesInfo">RFC 7120</span>, <span class="seriesInfo">DOI 10.17487/RFC7120</span>, <time datetime="2014-01" class="refDate">January 2014</time>, <span>&lt;<a href="https://www.rfc-editor.org/rfc/rfc7120">https://www.rfc-editor.org/rfc/rfc7120</a>&gt;</span>. </dd>
+<dd class="break"></dd>
+<dt id="RFC10008">[RFC10008]</dt>
+      <dd>
+<span class="refAuthor">Reschke, J.</span>, <span class="refAuthor">Snell, J.M.</span>, and <span class="refAuthor">M. Bishop</span>, <span class="refTitle">"The HTTP QUERY Method"</span>, <span class="seriesInfo">RFC 10008</span>, <span class="seriesInfo">DOI 10.17487/RFC10008</span>, <time datetime="2026-06" class="refDate">June 2026</time>, <span>&lt;<a href="https://www.rfc-editor.org/rfc/rfc10008">https://www.rfc-editor.org/rfc/rfc10008</a>&gt;</span>. </dd>
 <dd class="break"></dd>
 </dl>
 </section>
@@ -1398,7 +1530,21 @@ appear in all capitals, as shown here.<a href="#section-2-1" class="pilcrow">¶<
       <h2 id="name-open-issues">
 <a href="#name-open-issues" class="section-name selfRef">Open Issues</a>
       </h2>
-<p id="appendix-A-1">TODO<a href="#appendix-A-1" class="pilcrow">¶</a></p>
+<p id="appendix-A-1">This section is for discussion and is to be removed before publication.<a href="#appendix-A-1" class="pilcrow">¶</a></p>
+<ul class="normal">
+<li class="normal" id="appendix-A-2.1">
+          <p id="appendix-A-2.1.1">What deployment experience beyond GraphQL supports a generic status code?
+Examples in which a client acts on the distinction, and cases where an
+existing status or header was sufficient, would help evaluate the proposal.<a href="#appendix-A-2.1.1" class="pilcrow">¶</a></p>
+</li>
+        <li class="normal" id="appendix-A-2.2">
+          <p id="appendix-A-2.2.1">Should IANA assign 294? <span><a href="https://rfc-editor.org/rfc/rfc9110#section-16.2.2" class="relref">Section 16.2.2</a> of [<a href="#RFC9110" class="cite xref">RFC9110</a>]</span> advises deferring a
+numeric choice pending consensus for codes without wide deployment. The
+number here reflects the published GraphQL specification. Reports from
+independent deployments, including failures, would help assess the cost
+of retaining or changing it.<a href="#appendix-A-2.2.1" class="pilcrow">¶</a></p>
+</li>
+      </ul>
 </section>
 </div>
 <div id="acknowledgments">
@@ -1416,8 +1562,8 @@ and its presentation as a protocol-independent registration.<a href="#appendix-B
 </div>
 <div id="authors-addresses">
 <section id="appendix-C">
-      <h2 id="name-authors-address">
-<a href="#name-authors-address" class="section-name selfRef">Author's Address</a>
+      <h2 id="name-authors-addresses">
+<a href="#name-authors-addresses" class="section-name selfRef">Authors' Addresses</a>
       </h2>
 <address class="vcard">
         <div dir="auto" class="left"><span class="fn nameRole">Erik Wilde</span></div>
@@ -1425,6 +1571,14 @@ and its presentation as a protocol-independent registration.<a href="#appendix-B
 <div class="email">
 <span>Email:</span>
 <a href="mailto:erik@wundergraph.com" class="email">erik@wundergraph.com</a>
+</div>
+</address>
+<address class="vcard">
+        <div dir="auto" class="left"><span class="fn nameRole">Benjie Gillam</span></div>
+<div dir="auto" class="left"><span class="org">Graphile</span></div>
+<div class="email">
+<span>Email:</span>
+<a href="mailto:rfcs@benjie.dev" class="email">rfcs@benjie.dev</a>
 </div>
 </address>
 </section>
