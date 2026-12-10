@@ -25,6 +25,10 @@ author:
     fullname: Erik Wilde
     organization: WunderGraph
     email: erik@wundergraph.com
+ -
+    fullname: Benjie Gillam
+    organization: Graphile
+    email: rfcs@benjie.dev
 
 normative:
   RFC2119:
