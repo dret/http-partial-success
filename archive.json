@@ -1,6 +1,6 @@
 {
   "magic": "E!vIA5L86J2I",
-  "timestamp": "2026-12-10T11:59:48.281118+00:00",
+  "timestamp": "2026-12-13T10:44:39.394069+00:00",
   "repo": "dret/http-partial-success",
   "labels": [
     {
@@ -164,6 +164,34 @@
       "mergedBy": "dret",
       "mergeCommit": {
         "oid": "9c0eed75c9bd3eaa5c30b1c072d5779a53decce3"
+      },
+      "comments": [],
+      "reviews": []
+    },
+    {
+      "number": 5,
+      "id": "PR_kwDOWGybOs8AAAABVxnz1Q",
+      "title": "Populate some TODOs",
+      "url": "https://github.com/dret/http-partial-success/pull/5",
+      "state": "MERGED",
+      "author": "benjie",
+      "authorAssociation": "COLLABORATOR",
+      "assignees": [],
+      "labels": [],
+      "body": "Hi @dret; here's some detail to add to this specification - please feel free to edit as you see fit!\n\nI've changed \"errors and omissions\" to simply \"errors\". I could not think of a compelling case where omissions alone should be allowed, I could only think where an omission is caused by an error, so I think it's errors that primarily matter.\n\nI added an example (products and prices) and threaded the references throughout; not sure if this was the right approach but felt like it made the text more obvious.\n\nI hope this helps!",
+      "createdAt": "2026-12-10T14:22:49Z",
+      "updatedAt": "2026-12-10T14:24:02Z",
+      "baseRepository": "dret/http-partial-success",
+      "baseRefName": "main",
+      "baseRefOid": "9c0eed75c9bd3eaa5c30b1c072d5779a53decce3",
+      "headRepository": "dret/http-partial-success",
+      "headRefName": "draft",
+      "headRefOid": "bbd7544c3fe144fa6be0a16b138a218549bed2c5",
+      "closedAt": "2026-12-10T14:24:00Z",
+      "mergedAt": "2026-12-10T14:24:00Z",
+      "mergedBy": "dret",
+      "mergeCommit": {
+        "oid": "7fe64eb1ad964557fbe0c81464ec0a40f2359365"
       },
       "comments": [],
       "reviews": []
